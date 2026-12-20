@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPU White Light · 技嘉 RTX 5060 雪鹰显卡灯控</title>
+<meta name="description" content="面向特定技嘉 RTX 5060 雪鹰的轻量灯光工具。核对硬件 ID，预览色温、RGB 与亮度，下载 Windows 11 x64 版。">
+<meta property="og:image" content="https://tevas-zzz.github.io/GPUWhiteLight/banner.jpg">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#030916;color:#f4faff;font:16px/1.7 'Segoe UI','Microsoft YaHei',sans-serif;scroll-behavior:smooth}body,p,h1,h2,h3{margin:0}main,nav,footer{width:min(1140px,90%);margin:auto}nav,.row,footer,.logo{display:flex;align-items:center;gap:20px}nav,footer{height:84px;font-size:14px;gap:32px;color:#b4c6dc}.logo{margin-right:auto;color:white;font-size:21px;letter-spacing:-.6px;font-weight:650;gap:10px}.mark{width:30px;height:29px;transform:skew(-24deg);background:linear-gradient(90deg,#77f7ff 25%,transparent 25% 37%,#51bcff 37% 62%,transparent 62% 74%,#8382ff 74%);border-radius:3px}
+a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}a:hover,summary:hover{color:#78e7ff}button,.btn{display:inline-block;border:1px solid #435168;background:#10223a;color:white;border-radius:9px;padding:12px 22px;font-weight:600}button:hover,.btn:hover{background:#254665}.primary{background:#81eaff;color:#021222;border-color:transparent}.primary:hover{color:#031829;background:white}.hero{position:relative;isolation:isolate;padding:80px 0 92px}.hero:before{content:'';position:absolute;inset:-35px -5vw 0;z-index:-1;background:url(gpu.jpg) center/100% auto no-repeat;mask-image:linear-gradient(transparent,#000 16% 80%,transparent)}.hero:after{content:'';position:absolute;inset:0 45% 0 -5vw;background:linear-gradient(90deg,#030916 35%,#030916da 66%,transparent);z-index:-1}
+h1{font-size:clamp(40px,5.2vw,72px);line-height:1.19;letter-spacing:-.035em;margin:20px 0 24px}em{font-style:normal;background:linear-gradient(120deg,#a4faff,#64c7ff,#949fff);background-clip:text;color:transparent}small,b,label,.link{color:#8ceaff}small{letter-spacing:1.6px;font-weight:600}.hero p{width:40%;font-size:17px;max-width:435px}.row{margin:28px 0 12px;gap:14px;flex-wrap:wrap}.fine{color:#9cadc7;font-size:13px}p{color:#b7c8de}.art{position:absolute;right:0;bottom:22px}.lab,.pair{display:grid;grid-template-columns:1fr 1fr;gap:7%;padding:58px 0;border-top:1px solid #22324b}h2{font-size:30px;margin-bottom:12px;letter-spacing:-.6px}h3{font-size:17px;margin:19px 0 4px}input{min-width:0;font:inherit;accent-color:#79deff;cursor:pointer}input[type=text]{background:#09162b;border:1px solid #3e5571;color:white;width:100%;border-radius:8px;padding:12px 15px;font-family:Consolas,monospace;cursor:text}#check{scroll-margin-top:20px}#check button{margin:12px 0}.tools{padding:28px;border:1px solid #263f61;border-radius:18px;background:linear-gradient(140deg,#101f36,#071122)}.led{padding:26px 0;background:radial-gradient(ellipse,var(--glow),transparent 68%);margin:0 0 6px}.led:before{content:'';display:block;background:var(--light);width:72%;height:8px;border-radius:12px;box-shadow:0 0 18px var(--light);margin:auto}.tools .row{justify-content:space-between;margin:10px 0;gap:6px}.tools input[type=range]{width:100%;margin:8px 0}.tools button{font-size:14px;padding:6px 10px}input[type=color]{height:32px;width:54px;border:0;background:none}output{font-family:Consolas,monospace}.pair img{width:100%;border-radius:12px}details{padding:15px 0;border-bottom:1px solid #21314b}summary{cursor:pointer}details p{margin-top:10px}footer{border-top:1px solid #263651}footer a:first-of-type{margin-left:auto}.tools label{color:#e1ebf7}.tools h2{font-size:22px}.code{font-family:monospace;overflow-wrap:anywhere;color:#8ceaff;margin:18px 0}.lab>div{min-width:0}#result{color:#91eaff}
+@media(max-width:840px){nav,.row,footer{gap:10px}nav{height:64px}.skip{display:none}.logo{font-size:18px}.mark{width:22px;height:22px}.hero{padding:35px 0 61vw}.hero:before{inset:auto -5vw 0;height:63vw;background-position:95% center;background-size:132% auto}.hero:after{display:none}.hero p{width:100%}.lab,.pair{grid-template-columns:1fr;gap:32px;padding:32px 0}.tools{padding:16px}.btn{padding:10px 13px;font-size:14px}footer{font-size:12px;flex-wrap:wrap}.art{bottom:4px}.tools button{font-size:12px;padding:7px}h2{font-size:26px}}
+</style>
+<nav><a href="#" class="logo"><span class="mark"></span>GPU White Light</a><a href="#check">硬件核对</a><a class="skip" href="#install">使用指南</a><a class="skip" href="#faq">常见问题</a><a href="https://github.com/Tevas-zzz/GPUWhiteLight">GitHub ↗</a></nav>
+<main><section class="hero"><small>WINDOWS 11 x64　 /　 v1.3.0</small>
+<h1>显卡灯光<br><em>调到刚刚好</em></h1>
+<p>为技嘉 RTX 5060 雪鹰特定型号打造。调节白光色温、选取 RGB 颜色，独立控制亮度。应用后即可退出。</p>
+<div class="row"><a class="btn primary" href="https://github.com/Tevas-zzz/GPUWhiteLight/releases/download/v1.3.0/GPUWhiteLight-1.3.0-Win11-x64.zip">↓　下载 Windows 版</a><a class="btn" href="#check">核对型号　↘</a></div>
+<div class="fine">仅限 SUBSYS_41A01458　·　独立开源项目　·　单区常亮</div><div class="fine art">显卡为概念示意图</div></section>
+<section class="lab" id="check"><div><small>01　/　COMPATIBILITY</small><h2>先确认你的显卡</h2>
+<p>在设备管理器中打开「显示适配器」，右键显卡进入「属性 → 详细信息 → 硬件 ID」，复制第一行到下面。只在本页比对，不上传。</p>
+<div class="code">PCI\VEN_10DE&amp;DEV_2D05&amp;SUBSYS_41A01458</div>
+<form><input aria-label="显卡硬件 ID" type="text" placeholder="粘贴 PCI 硬件 ID" maxlength="180" autocomplete="off" id="pci"><button>检查硬件 ID</button></form><p id="result" role="status">同名显卡可能使用不同控制器，程序还会核对硬件回复。</p></div>
+<div class="tools"><div class="row"><h2>试调灯色</h2><output id="rgb"></output></div><div class="led"></div>
+<div class="row"><label for="k">白光色温</label><output id="temp"></output></div><input type="range" min="2000" max="10000" step="100" value="6500" id="k">
+<div class="row"><button data-k="2700">暖白</button><button data-k="4000">自然白</button><button data-k="6500">纯白</button><button data-k="9000">冷白</button><label for="color">自选</label><input type="color" value="#70cdff" id="color"></div>
+<div class="row"><label for="level">亮度</label><output id="lum"></output></div><input id="level" min="1" max="100" type="range" value="85">
+<p class="fine">屏幕模拟，不会连接或写入显卡。色温由 RGB 近似计算。</p></div></section>
+<section class="pair" id="install"><div><small>02　/　QUICK START</small><h2>从预览到点亮</h2>
+<h3>01　解压到固定目录</h3><p>准备 Windows 11 x64、.NET Framework 4.8 和 NVIDIA 驱动。退出 GCC、RGB Fusion、OpenRGB 等灯控程序。此版未签名，可在<a class="link" href="https://github.com/Tevas-zzz/GPUWhiteLight/releases/latest">发布页</a>核对校验值。</p>
+<h3>02　检测显卡，应用灯光</h3><p>运行 GPUWhiteLight.exe，点击「检测显卡」。通过检测后，选择色温或颜色，调好亮度再点「应用灯光」。检测失败请停止操作。</p>
+<h3>03　选择保存方式</h3><p>「保存到电脑」保留选择。「登录后应用」添加登录任务。「保存到显卡」会尝试覆盖控制器预设，属于实验功能，断电保持尚未实机确认。</p></div>
+<div><a href="app.png"><img src="app.png" alt="GPU White Light 1.3 程序暖白预览"></a><p class="fine">程序界面 · 模拟测试模式 · 点击看原图</p></div></section>
+<section class="pair" id="faq"><div><small>03　/　SUPPORT</small><h2>常见问题</h2><p>遇到问题时可附上驱动版本和操作步骤。请先遮挡日志中的用户名及路径。</p><a class="link" href="https://github.com/Tevas-zzz/GPUWhiteLight/issues/new">提交问题 ↗</a></div>
+<div><details open><summary>其他 RTX 5060 也能用吗？</summary><p>请以完整硬件 ID 和控制器回复为准。没有针对其他型号验证，请勿绕过检测。仅控制显卡单区灯光，不调风扇、主板灯或显卡频率。</p></details>
+<details><summary>能在进入系统前就显示预设吗？</summary><p>硬件保存没有读回验证，发送指令后仍需观察下次冷启动效果。登录任务只能在进入系统后生效。</p></details>
+<details><summary>如何卸载？</summary><p>先取消登录应用，退出后删除解压目录。卸载不会清除已保存到控制器的预设。如需修改，请先重新设置。</p></details>
+<details><summary>做过哪些测试？</summary><p>本版通过 106 项模拟断言，包含身份校验、色温转换和保存失败处理。早期版本实机确认了目标卡的白光和亮度控制。</p></details></div></section></main>
+<footer>Tevas-zzz · 非技嘉官方软件<a href="https://github.com/Tevas-zzz/GPUWhiteLight#english">English</a><a href="https://github.com/Tevas-zzz/GPUWhiteLight/blob/main/LICENSE">GPL-2.0+</a></footer>
+<script>
+const $=s=>document.querySelector(s),k=$('#k'),color=$('#color'),level=$('#level')
+$('form').onsubmit=e=>{e.preventDefault();const id=$('#pci').value.trim();$('#result').textContent=!id?'请先粘贴硬件 ID。':/^PCI\\VEN_10DE&DEV_2D05&SUBSYS_41A01458(?:&REV_[0-9A-F]{2})?$/i.test(id)?'硬件 ID 匹配。仍需在程序中检测单区控制器。':'未匹配目标 ID，请检查是否复制了完整第一行。请勿强行应用。'}
+function curve(t){return [t<=66?255:329.698727446*(t-60)**(-.1332047592),t<=66?99.4708025861*Math.log(t)-161.1195681661:288.1221695283*(t-60)**(-.0755148492),t>=66?255:t<=19?0:138.5177312231*Math.log(t-10)-305.0447927307].map(v=>Math.min(255,Math.max(0,v)))}
+const even=x=>x%1===.5?Math.floor(x)+Math.floor(x)%2:Math.round(x)
+let custom=false
+function paint(){let channels=custom?color.value.slice(1).match(/../g).map(x=>parseInt(x,16)):curve(k.value/100).map((x,i)=>Math.min(255,Math.round(x*255/curve(65)[i])))
+let hex='#'+channels.map(x=>even(x*level.value/100).toString(16).padStart(2,'0')).join('').toUpperCase()
+$('#temp').value=custom?'RGB':k.value+' K';$('#lum').value=level.value+'%';$('#rgb').value=hex;$('.led').style.setProperty('--light',hex);$('.led').style.setProperty('--glow',hex+'66')}
+k.oninput=()=>{custom=false;paint()};level.oninput=paint;color.oninput=()=>{custom=true;paint()};document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{k.value=b.dataset.k;k.oninput()});paint()
+</script></html>

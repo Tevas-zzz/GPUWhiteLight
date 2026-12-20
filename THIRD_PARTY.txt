@@ -1,0 +1,46 @@
+GPU White Light 1.3 distribution
+
+The combined executable, including the experimental native adapter, is
+distributed under GNU GPL version 2 or (at your option) any later version.
+Corresponding source for this executable is included in the repository root; Build.ps1 uses
+the Windows .NET Framework C# compiler. The MIT notice in MIT.txt covers
+the original independently written wrapper source and remains applicable to
+that source. Native5060.cs is GPL-2.0-or-later.
+
+OpenRGB upstream references (GPL-2.0-or-later):
+Project: Adam Honse (CalcProgrammer1) and OpenRGB contributors.
+NvAPI I2C transport: Adam Honse, 21 February 2020, as credited upstream.
+Other upstream authorship is retained in the original files at the links.
+
+Native5060.cs implements the fixed packet layout and NvAPI interface behavior
+described by these primary source files. It is an experimental C# adaptation;
+OpenRGB upstream has not confirmed support for hardware 10DE:2D05/1458:41A0.
+
+https://github.com/CalcProgrammer1/OpenRGB/blob/master/i2c_smbus/Windows/i2c_smbus_nvapi.cpp
+https://github.com/CalcProgrammer1/OpenRGB/blob/master/dependencies/NVFC/nvapi.h
+https://github.com/CalcProgrammer1/OpenRGB/blob/master/dependencies/NVFC/nvapi.cpp
+https://github.com/CalcProgrammer1/OpenRGB/blob/master/Controllers/GigabyteRGBFusion2BlackwellGPUController/GigabyteRGBFusion2BlackwellGPUController.cpp
+https://github.com/CalcProgrammer1/OpenRGB/blob/master/Controllers/GigabyteRGBFusion2BlackwellGPUController/GigabyteRGBFusion2BlackwellGPUControllerDetect.cpp
+https://github.com/CalcProgrammer1/OpenRGB/blob/master/Controllers/GigabyteRGBFusion2BlackwellGPUController/GigabyteRGBFusion2BlackwellGPUController.h
+
+The native adapter normally sends the version request and volatile Static
+color packet, gated by exact hardware identifiers and an expected single-zone
+controller response. An explicit Save-to-card action additionally sends the
+documented 0x13/0x01 SaveConfig request after applying the selected color.
+Persistence and earliest power-on behavior require a real power-cycle test
+on the user's specific card. No persistence acknowledgement is available.
+The package does not include upstream firmware, driver binaries, or OpenRGB
+binaries. It is not an official NVIDIA, GIGABYTE, or OpenRGB release.
+
+nvapi64.dll is loaded from the Windows system directory as installed by the
+user's NVIDIA driver. No NVIDIA library or kernel driver is redistributed.
+OpenRGB, when used by the retained legacy backend, is obtained separately.
+
+Color temperature approximation:
+The mathematical RGB curve is based on Tanner Helland's published
+"How to Convert Temperature (K) to RGB: Algorithm and Sample Code" (2012):
+https://tannerhelland.com/2012/09/18/convert-temperature-rgb-algorithm-code.html
+LightingColor.cs provides an independently written implementation with a
+6500 K pure-white normalization for this RGB LED UI. It is an approximate
+warm/cool color simulation, not measured or calibrated LED CCT.
+
